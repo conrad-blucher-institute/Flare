@@ -361,15 +361,15 @@ const buildRibbonChart = (isSmallScreen, chartTitle) => {
                 displayInfo += `
                     <span style="color:${point.color}">\u25CF</span>
                     <b>${point.series.name}</b><br>
-                    &nbsp;&nbsp;High(95%): <b>${point.high.toFixed(1)}°F</b><br>
-                    &nbsp;&nbsp;Low(5%): <b>${point.low.toFixed(1)}°F</b><br> `;
+                    &nbsp;&nbsp;High (95%): <b>${point.high.toFixed(1)}°F</b><br>
+                    &nbsp;&nbsp;Low (5%): <b>${point.low.toFixed(1)}°F</b><br> `;
               }
               else if (point.series.name === "25th-75th Percentile") {
                 displayInfo += `
                     <span style="color:${point.color}">\u25CF</span>
                     <b>${point.series.name}</b><br>
-                    &nbsp;&nbsp;High(75%): <b>${point.high.toFixed(1)}°F</b><br>
-                    &nbsp;&nbsp;Low(25%): <b>${point.low.toFixed(1)}°F</b><br> `;
+                    &nbsp;&nbsp;High (75%): <b>${point.high.toFixed(1)}°F</b><br>
+                    &nbsp;&nbsp;Low (25%): <b>${point.low.toFixed(1)}°F</b><br> `;
               }
               else {
                 displayInfo += `
