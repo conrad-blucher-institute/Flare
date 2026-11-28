@@ -65,7 +65,7 @@
     ],
     "post_processing" : [
       {
-        "_comment": "Interpolates air temperature predictions",
+        "_comment": "Interpolates NDFD air temperature predictions",
         "key": "LinearInterpolation",
         "args": {
             "col_name": "Air Temperature Prediction",
@@ -125,13 +125,13 @@
         "Water Temperature Measurement",
         "Air Temperature Measurement",
         "Air Temperature Prediction",
+        "Water Temperature Prediction p1",
         "Water Temperature Prediction p5",
         "Water Temperature Prediction p25",
         "Water Temperature Prediction p50",
         "Water Temperature Prediction p75",
         "Water Temperature Prediction p95",
-        "Water Temperature Prediction min",
-        "Water Temperature Prediction max"
+        "Water Temperature Prediction p99"
       ]
     }
   }
