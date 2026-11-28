@@ -132,6 +132,8 @@ const chartColors = {
   twcMedian: 'orange',           // orange
   twcInnerRibbon: '#FFD996',     // dark orange
   twcOuterRibbon: '#FFF0D5',     // light orange
+  twcInnerRibbonOutline: '#F2BC5E', // a bit darker than twcInnerRibbon
+  twcOuterRibbonOutline: '#F5D7A1', // a bit darker than twcOuterRibbon
 }
 
 const missingDataWarningBanner = ref(MissingDataWarningBanner);
@@ -907,7 +909,7 @@ const fetchAndFilterData = async () => {
         lineWidth: 1,
         marker: { enabled: false },
         zIndex: 3,
-        fillOpacity: 0.7,
+        fillOpacity: 0.5,
       },
       {
         name: '5th-95th Percentile',
@@ -917,7 +919,7 @@ const fetchAndFilterData = async () => {
         lineWidth: 1,
         marker: { enabled: false },
         zIndex: 2,
-        fillOpacity: 0.7,
+        fillOpacity: 0.5,
       },
       // TODO: make common series lines then reuse them across different charts
       // and make common chart options to clean up the code
@@ -935,7 +937,8 @@ const fetchAndFilterData = async () => {
         name: 'TWC 25th-75th Percentile',
         type: 'arearange',
         data: twcInnerRibbon,
-        color: chartColors.twcInnerRibbon,
+        color: chartColors.twcInnerRibbon,              // fill color
+        lineColor: chartColors.twcInnerRibbonOutline,   // outline color
         lineWidth: 1,
         marker: { enabled: false },
         zIndex: 1,
@@ -945,7 +948,8 @@ const fetchAndFilterData = async () => {
         name: 'TWC 5th-95th Percentile',
         type: 'arearange',
         data: twcOuterRibbon,
-        color: chartColors.twcOuterRibbon,
+        color: chartColors.twcOuterRibbon,              // fill color
+        lineColor: chartColors.twcInnerRibbonOutline,   // outline color
         lineWidth: 1,
         marker: { enabled: false },
         zIndex: 0,
