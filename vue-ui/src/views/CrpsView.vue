@@ -726,7 +726,8 @@ const fetchAndFilterData = async () => {
     const waterPredictionsPercentile50 = parsedData.waterPredictionsPercentile50 || [];
     const waterPredictionsPercentile75 = parsedData.waterPredictionsPercentile75 || [];
     const waterPredictionsPercentile95 = parsedData.waterPredictionsPercentile95 || [];
-    const waterPredictionsPercentile99 = parsedData.waterPredictionsPercentile99 || [];
+    const waterPredictionsPercentileMin = parsedData.waterPredictionsPercentileMin || [];
+    const waterPredictionsPercentileMax = parsedData.waterPredictionsPercentileMax || [];
     
     // Convert to Fahrenheit
     // and round to 1 decimal
@@ -1039,8 +1040,8 @@ const fetchAndFilterData = async () => {
         fillColor: 'rgba(74,144,226,0.35)'
       },
       {
-        name: 'Average Lowest 1%',
-        data: waterPredictionsPercentile1Fahrenheit,
+        name: 'Prediction Range Min',
+        data: waterPredictionsPercentileMinFahrenheit,
         type: "line",
         color: chartColors.crpsBoxPlot,
         lineWidth: 0,
@@ -1129,6 +1130,9 @@ const parseCSV = (csvText) => {
       }
       if (percentile99Value && !isNaN(+percentile99Value)) {
         waterPredictionsPercentile99.push([localDate.getTime(), +percentile99Value]);
+      }
+      if (maxValue && !isNaN(+maxValue)) {
+        waterPredictionsPercentileMax.push([localDate.getTime(), +maxValue]);
       }
     }
   });
