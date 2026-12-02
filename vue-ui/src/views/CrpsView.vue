@@ -128,7 +128,7 @@ const chartColors = {
   crpsInnerRibbon: '#9ACDFF',    // dark blue
   crpsOuterRibbon: '#DDEEFF',    // light blue
   crpsBoxPlot: '#4A90E2',        // blue
-  ndfd: '#BB79D9',               // purple
+  ndfd: '#C000C0',               // purple
   twcMedian: 'orange',           // orange
   twcInnerRibbon: '#FFD996',     // dark orange
   twcOuterRibbon: '#FFF0D5',     // light orange
