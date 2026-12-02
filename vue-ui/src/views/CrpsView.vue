@@ -128,7 +128,7 @@ const chartColors = {
   crpsInnerRibbon: '#9ACDFF',    // dark blue
   crpsOuterRibbon: '#DDEEFF',    // light blue
   crpsBoxPlot: '#4A90E2',        // blue
-  ndfd: '#BB79D9',               // purple
+  ndfd: '#C000C0',               // purple
   twcMedian: 'orange',           // orange
   twcInnerRibbon: '#FFD996',     // dark orange
   twcOuterRibbon: '#FFF0D5',     // light orange
@@ -361,15 +361,15 @@ const buildRibbonChart = (isSmallScreen, chartTitle) => {
                 displayInfo += `
                     <span style="color:${point.color}">\u25CF</span>
                     <b>${point.series.name}</b><br>
-                    &nbsp;&nbsp;High(95%): <b>${point.high.toFixed(1)}°F</b><br>
-                    &nbsp;&nbsp;Low(5%): <b>${point.low.toFixed(1)}°F</b><br> `;
+                    &nbsp;&nbsp;High (95%): <b>${point.high.toFixed(1)}°F</b><br>
+                    &nbsp;&nbsp;Low (5%): <b>${point.low.toFixed(1)}°F</b><br> `;
               }
               else if (point.series.name === "25th-75th Percentile") {
                 displayInfo += `
                     <span style="color:${point.color}">\u25CF</span>
                     <b>${point.series.name}</b><br>
-                    &nbsp;&nbsp;High(75%): <b>${point.high.toFixed(1)}°F</b><br>
-                    &nbsp;&nbsp;Low(25%): <b>${point.low.toFixed(1)}°F</b><br> `;
+                    &nbsp;&nbsp;High (75%): <b>${point.high.toFixed(1)}°F</b><br>
+                    &nbsp;&nbsp;Low (25%): <b>${point.low.toFixed(1)}°F</b><br> `;
               }
               else {
                 displayInfo += `
@@ -605,11 +605,11 @@ const buildBoxChart = (isSmallScreen) => {
         this.points.forEach(line => {
           if (line.series.type === "boxplot") {
             displayInfo += `
-              <span style="color:${line.color}">\u25CF</span> Maximum: <b>${line.high.toFixed(1)}°F</b><br>
-              <span style="color:${line.color}">\u25CF</span> Upper Quartile: <b>${line.q3.toFixed(1)}°F</b><br>
+              <span style="color:${line.color}">\u25CF</span> High (95%): <b>${line.high.toFixed(1)}°F</b><br>
+              <span style="color:${line.color}">\u25CF</span> High (75%): <b>${line.q3.toFixed(1)}°F</b><br>
               <span style="color:${line.color}">\u25CF</span> Median: <b>${line.median.toFixed(1)}°F</b><br>
-              <span style="color:${line.color}">\u25CF</span> Lower Quartile: <b>${line.q1.toFixed(1)}°F</b><br>
-              <span style="color:${line.color}">\u25CF</span> Minimum: <b>${line.low.toFixed(1)}°F</b><br>`;
+              <span style="color:${line.color}">\u25CF</span> Low (25%): <b>${line.q1.toFixed(1)}°F</b><br>
+              <span style="color:${line.color}">\u25CF</span> Low (5%): <b>${line.low.toFixed(1)}°F</b><br>`;
           }
           else
           displayInfo += `
@@ -725,7 +725,6 @@ const fetchAndFilterData = async () => {
     const waterPredictionsPercentile95 = parsedData.waterPredictionsPercentile95 || [];
     const waterPredictionsPercentileMin = parsedData.waterPredictionsPercentileMin || [];
     const waterPredictionsPercentileMax = parsedData.waterPredictionsPercentileMax || [];
-
     
     // Convert to Fahrenheit
     // and round to 1 decimal
@@ -974,6 +973,15 @@ const fetchAndFilterData = async () => {
         marker: { enabled: false },
       },
       {
+        name: "Water Temperature Median Predictions (50th percentile)",
+        data: boxplotWaterPredictionsPercentile50Fahrenheit,
+        type: "line",
+        color: chartColors.crpsBoxPlot,
+        lineWidth: 3,
+        zIndex: 1, // Ensure this is in front of the bounds
+        marker: { enabled: false },
+      },
+      {
         name: "NDFD Air Temperature Predictions",
         data: futureAirPredictionsFahrenheit,
         type: "line",
@@ -986,31 +994,32 @@ const fetchAndFilterData = async () => {
         marker: { enabled: false },
       },
       {
-        name: "Water Temperature Median Predictions (50th percentile)",
-        data: boxplotWaterPredictionsPercentile50Fahrenheit,
+        name: "TWC Median Air Temperature Predictions",
+        data: twcMedianFahrenheit,
         type: "line",
-        color: chartColors.crpsBoxPlot,
-        lineWidth: 3,
-        zIndex: 1, // Ensure this is in front of the bounds
+        dashStyle: "Dash",
+        color: chartColors.twcMedian,
+        lineWidth: isSmallScreen ? 1 : 2,
+        zIndex: 1,
         marker: { enabled: false },
       },
       {
-        name: 'Prediction Range Max',
+        name: 'Maximum',
         data: waterPredictionsPercentileMaxFahrenheit,
         type: "line",
         color: chartColors.crpsBoxPlot,
         lineWidth: 0,
-        zIndex: 1, // Ensure this is in front of the bounds
-        marker: { enabled: true, symbol: 'triangle-down', radius: 3.5 },
-      },
-      {
-        name: 'Prediction Range Min',
-        data: waterPredictionsPercentileMinFahrenheit,
-        type: "line",
-        color: chartColors.crpsBoxPlot,
-        lineWidth: 0,
-        zIndex: 1, // Ensure this is in front of the bounds
-        marker: { enabled: true, symbol: 'triangle', radius: 3.5 },
+        zIndex: 1,                   // Ensure this is in front of the bounds
+        visible: false,              // hidden on default
+        opacity: 0.6,                // make the triangles a little less visible
+        marker: {
+          enabled: true,
+          symbol: 'triangle-down',
+          radius: 3,
+          fillColor: 'transparent',  // no fill to make hollow triangles
+          lineWidth: 1.5,            // thickness of the triangle border
+          lineColor: null,           // null = use the current series color for the border
+        },
       },
       {
         name: 'Prediction Range (Box: 25th-75th Percentiles; Fence: 5th-95th)',
@@ -1026,15 +1035,23 @@ const fetchAndFilterData = async () => {
         fillColor: 'rgba(74,144,226,0.35)'
       },
       {
-        name: "TWC Median Air Temperature Predictions",
-        data: twcMedianFahrenheit,
+        name: 'Minimum',
+        data: waterPredictionsPercentileMinFahrenheit,
         type: "line",
-        dashStyle: "Dash",
-        color: chartColors.twcMedian,
-        lineWidth: isSmallScreen ? 1 : 2,
-        zIndex: 1,
-        marker: { enabled: false },
-      }
+        color: chartColors.crpsBoxPlot,
+        lineWidth: 0,
+        zIndex: 1,                    // Ensure this is in front of the bounds
+        visible: false,               // hidden on default
+        opacity: 0.6,                 // make the triangles a little less visible
+        marker: {
+          enabled: true,
+          symbol: 'triangle',
+          radius: 3,
+          fillColor: 'transparent',  // no fill to make hollow triangles
+          lineWidth: 1.5,            // thickness of the triangle border
+          lineColor: null,           // null = use the current series color for the border
+        },
+      },
     ];
   } catch (error) {
     console.error("Error fetching or processing data:", error);
@@ -1109,7 +1126,6 @@ const parseCSV = (csvText) => {
       if (maxValue && !isNaN(+maxValue)) {
         waterPredictionsPercentileMax.push([localDate.getTime(), +maxValue]);
       }
-
     }
   });
 
