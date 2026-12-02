@@ -23,11 +23,11 @@ const showChartHelp = ref(false);
     <div class="help-anchor">
       <button @click="showChartHelp = !showChartHelp" class="help-button">
         <span class="help-icon">?</span>
-        <span class="help-button-text">How to Use the Interactive Chart</span>
+        <span class="help-button-text">How to Use the Interactive Charts</span>
       </button>
 
       <div v-show="showChartHelp" class="chart-help-popup">
-        <h2 class="help-title">How to Use the Interactive Chart</h2>
+        <h2 class="help-title">How to Use the Interactive Charts</h2>
 
         <div class="space-y-5">
           <div>
