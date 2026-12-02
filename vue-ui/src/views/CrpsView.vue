@@ -128,7 +128,7 @@ const chartColors = {
   crpsInnerRibbon: '#9ACDFF',    // dark blue
   crpsOuterRibbon: '#DDEEFF',    // light blue
   crpsBoxPlot: '#4A90E2',        // blue
-  ndfd: '#BB79D9',               // purple
+  ndfd: '#C000C0',               // purple
   twcMedian: 'orange',           // orange
   twcInnerRibbon: '#FFD996',     // dark orange
   twcOuterRibbon: '#FFF0D5',     // light orange
@@ -1004,7 +1004,7 @@ const fetchAndFilterData = async () => {
         marker: { enabled: false },
       },
       {
-        name: 'Prediction Range Max',
+        name: 'Maximum',
         data: waterPredictionsPercentileMaxFahrenheit,
         type: "line",
         color: chartColors.crpsBoxPlot,
@@ -1035,7 +1035,7 @@ const fetchAndFilterData = async () => {
         fillColor: 'rgba(74,144,226,0.35)'
       },
       {
-        name: 'Prediction Range Min',
+        name: 'Minimum',
         data: waterPredictionsPercentileMinFahrenheit,
         type: "line",
         color: chartColors.crpsBoxPlot,
