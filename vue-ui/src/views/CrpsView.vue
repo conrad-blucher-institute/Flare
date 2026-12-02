@@ -127,6 +127,8 @@ const chartColors = {
   crpsMedian: '#000000',         // black
   crpsInnerRibbon: '#9ACDFF',    // dark blue
   crpsOuterRibbon: '#DDEEFF',    // light blue
+  crpsInnerRibbonOutline: '#5EB0F2', // a bit darker than crpsInnerRibbon
+  crpsOuterRibbonOutline: '#A1CBF5', // a bit darker than crpsOuterRibbon
   crpsBoxPlot: '#4A90E2',        // blue
   ndfd: '#C000C0',               // purple
   twcMedian: 'orange',           // orange
@@ -905,7 +907,8 @@ const fetchAndFilterData = async () => {
         name: '25th-75th Percentile',
         type: 'arearange',
         data: innerBoundsFahrenheit,
-        color: chartColors.crpsInnerRibbon,
+        color: chartColors.crpsInnerRibbon,              // fill color
+        lineColor: chartColors.crpsInnerRibbonOutline,   // outline color
         lineWidth: 1,
         marker: { enabled: false },
         zIndex: 3,
@@ -915,7 +918,8 @@ const fetchAndFilterData = async () => {
         name: '5th-95th Percentile',
         type: 'arearange',
         data: outerBoundsFahrenheit,
-        color: chartColors.crpsOuterRibbon,
+        color: chartColors.crpsOuterRibbon,              // fill color
+        lineColor: chartColors.crpsOuterRibbonOutline,   // outline color
         lineWidth: 1,
         marker: { enabled: false },
         zIndex: 2,
