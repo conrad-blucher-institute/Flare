@@ -1008,7 +1008,7 @@ const fetchAndFilterData = async () => {
         marker: { enabled: false },
       },
       {
-        name: 'Prediction Range Max',
+        name: 'Maximum',
         data: waterPredictionsPercentileMaxFahrenheit,
         type: "line",
         color: chartColors.crpsBoxPlot,
@@ -1039,7 +1039,7 @@ const fetchAndFilterData = async () => {
         fillColor: 'rgba(74,144,226,0.35)'
       },
       {
-        name: 'Prediction Range Min',
+        name: 'Minimum',
         data: waterPredictionsPercentileMinFahrenheit,
         type: "line",
         color: chartColors.crpsBoxPlot,
