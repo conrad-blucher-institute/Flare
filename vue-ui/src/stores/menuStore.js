@@ -15,6 +15,7 @@
 // ===================================================
 import { defineStore } from 'pinia';
 import TurtleImage from '@/assets/images/cold_stunning_badge.png';
+import InundationImage from '@/assets/images/inundation_badge.png'
 //Ensure names match the route names in router/index.js for proper navigation.
 export const useMenuStore = defineStore('menu', {
   state: () => ({
@@ -130,6 +131,19 @@ export const useMenuStore = defineStore('menu', {
           {
             label: 'Espiritu Santo Bay',
             link: { name: 'esb' }
+          }
+        ]
+      },
+      {
+        label: 'Inundation Group',
+        link: { name: 'inundation' },
+        image: InundationImage,
+        location: 'Inundation Models',
+        message: '48-hour Inundation predictions',
+        children: [
+          {
+            label: 'Magnolia Beach',
+            link: { name: 'magnolia' }
           }
         ]
       }
