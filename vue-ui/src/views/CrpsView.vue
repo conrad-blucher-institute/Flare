@@ -361,32 +361,25 @@ const buildRibbonChart = (isSmallScreen, chartTitle) => {
         this.points.forEach(point => {
 
             if (point.series.type === "arearange") {
-              if (point.series.name === "5th-95th Percentile") {  
+              // area ranges for ribbons
+              if (point.series.name.includes("5th-95th Percentile")) {
+                // for CRPS and TWC 5th-95th percentile ribbons
                 displayInfo += `
                     <span style="color:${point.color}">\u25CF</span>
                     <b>${point.series.name}</b><br>
                     &nbsp;&nbsp;High (95%): <b>${point.high.toFixed(1)}°F</b><br>
                     &nbsp;&nbsp;Low (5%): <b>${point.low.toFixed(1)}°F</b><br> `;
               }
-              else if (point.series.name === "25th-75th Percentile") {
+              else if (point.series.name.includes("25th-75th Percentile")) {
+                // for CRPS and TWC 25th-75th percentile ribbons
                 displayInfo += `
                     <span style="color:${point.color}">\u25CF</span>
                     <b>${point.series.name}</b><br>
                     &nbsp;&nbsp;High (75%): <b>${point.high.toFixed(1)}°F</b><br>
                     &nbsp;&nbsp;Low (25%): <b>${point.low.toFixed(1)}°F</b><br> `;
               }
-              else {
-                displayInfo += `
-                <span style="color:${point.color}">\u25CF</span>
-                    <b>${point.series.name}</b><br>
-                    &nbsp;&nbsp;High: <b>${point.high.toFixed(1)}°F</b><br>
-                    &nbsp;&nbsp;Low: <b>${point.low.toFixed(1)}°F</b><br> `;
-              }
-
-                
-
             } else {
-
+              // all other series
                 displayInfo += `
                     <span style="color:${point.color}">\u25CF</span>
                     ${point.series.name}: <b>${point.y.toFixed(1)}°F</b><br>`;
