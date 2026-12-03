@@ -8,13 +8,13 @@
 //
 // Dependencies:
 //   - Pinia for state management (`defineStore`).
-//   - TurtleImage: A sample image imported from assets.
+//   - TurtleImage: the cold stunning badge on the home page
 //
 // Author: Anointiyae Beasley
 // Date: 11/05/2024
 // ===================================================
 import { defineStore } from 'pinia';
-import TurtleImage from '@/assets/images/turtle_and_fish.png';
+import TurtleImage from '@/assets/images/cold_stunning_badge.png';
 //Ensure names match the route names in router/index.js for proper navigation.
 export const useMenuStore = defineStore('menu', {
   state: () => ({
