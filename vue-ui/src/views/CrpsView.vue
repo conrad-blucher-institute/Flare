@@ -145,6 +145,59 @@ const ribbonChartOptions = ref({});
 const secondRibbonChartOptions = ref({});
 const boxChartOptions = ref({});
 
+const plotLinesThresholds = () => {
+  /*
+    creates the common plot line thresholds for all charts,
+    which are the sea turtle, tcrc action, and fisheries water temperature thresholds
+
+    NOTE: the vertical 'now' line also is a plot line, but is not included
+    in this function since this only deals with the horizontal threshold lines
+  */
+
+  const labelStyle = {
+    color: "#0f4f66",
+    fontSize: isSmallScreen ? "12px" : "16px",
+    fontFamily: "Arial",
+    fontWeight: "bold",
+  }
+
+  return [
+    {
+      // sea turtle threshold
+      color: "#C00000",
+      width: 2,
+      value: 50,  // in fahrenheit
+      dashStyle: "Dash",
+      label: {
+        text: "Sea Turtle Water Temperature Threshold",
+        style: labelStyle,
+      },
+    },
+    {
+      // tcrc action threshold
+      color: "red",
+      width: 2,
+      value: 46.4,  // in fahrenheit
+      dashStyle: "Dash",
+      label: {
+        text: "TCRC Action Threshold",
+        style: labelStyle,
+      },
+    },
+    {
+      // fisheries threshold
+      color: "#720000",
+      width: 2,
+      value: 40,  // in fahrenheit
+      dashStyle: "Dash",
+      label: {
+        text: "Fisheries Water Temperature Threshold",
+        style: labelStyle,
+      },
+    },
+  ]
+}
+
 // Chart function for first chart that changes based on screen size
 // ribbon graph
 const buildRibbonChart = (isSmallScreen, chartTitle) => {
@@ -292,37 +345,7 @@ const buildRibbonChart = (isSmallScreen, chartTitle) => {
       tickInterval: 10, // Major ticks every 10 units
       softMin: 30,  // softMin for y axis
       softMax: 90,  // softMax for y axis
-      plotLines: [
-        {
-          color: "red",
-          width: 2,
-          value: 46.4,
-          dashStyle: "Dash",
-          label: {
-            text: "Sea Turtle Water Temperature Threshold",
-            style: {
-              color: "#0f4f66",
-              fontSize: isSmallScreen ? "12px" : "16px",
-              fontWeight: "bold",
-            },
-          },
-        },
-        {
-          color: "#720000",
-          width: 2,
-          value: 40,
-          dashStyle: "Dash",
-          label: {
-            text: "Fisheries Water Temperature Threshold",
-            style: {
-              color: "#0f4f66",
-              fontSize: isSmallScreen ? "12px" : "16px",
-              fontFamily: "Arial",
-              fontWeight: "bold",
-            },
-          },
-        },
-      ],
+      plotLines: plotLinesThresholds(),
     },
     plotOptions: {
       line: {
@@ -559,38 +582,7 @@ const buildBoxChart = (isSmallScreen) => {
             fontSize: isSmallScreen ? "12px" : "20px", 
         },
       },
-      plotLines: [
-        {
-          color: "red",
-          width: 2,
-          value: 46.4,
-          dashStyle: "Dash",
-          label: {
-            text: "Sea Turtle Water Temperature Threshold",
-            style: {
-              color: "#0f4f66",
-              fontSize: isSmallScreen ? "12px" : "16px",
-              fontWeight: "bold",
-            },
-          },
-        },
-        {
-          color: "#720000",
-          width: 2,
-          value: 40,
-          dashStyle: "Dash",
-          label: {
-            text: "Fisheries Water Temperature Threshold",
-            style: {
-              color: "#0f4f66",
-              fontSize: isSmallScreen ? "12px" : "16px",
-              fontFamily: "Arial",
-              fontWeight: "bold",
-            },
-          },
-        },
-      ],
-      // Let Highcharts auto-calculate range with some padding
+      plotLines: plotLinesThresholds(),
     },
     series: [], // Placeholder for data, dynamically updated
     tooltip: {
@@ -718,13 +710,13 @@ const fetchAndFilterData = async () => {
     const waterMeasurements = parsedData.waterMeasurements || [];
     const airMeasurements = parsedData.airMeasurements || [];
     const airPredictions = parsedData.airPredictions || [];
+    const waterPredictionsPercentile1 = parsedData.waterPredictionsPercentile1 || [];
     const waterPredictionsPercentile5 = parsedData.waterPredictionsPercentile5 || [];
     const waterPredictionsPercentile25 = parsedData.waterPredictionsPercentile25 || [];
     const waterPredictionsPercentile50 = parsedData.waterPredictionsPercentile50 || [];
     const waterPredictionsPercentile75 = parsedData.waterPredictionsPercentile75 || [];
     const waterPredictionsPercentile95 = parsedData.waterPredictionsPercentile95 || [];
-    const waterPredictionsPercentileMin = parsedData.waterPredictionsPercentileMin || [];
-    const waterPredictionsPercentileMax = parsedData.waterPredictionsPercentileMax || [];
+    const waterPredictionsPercentile99 = parsedData.waterPredictionsPercentile99 || [];
     
     // Convert to Fahrenheit
     // and round to 1 decimal
@@ -732,13 +724,13 @@ const fetchAndFilterData = async () => {
     const waterMeasurementsFahrenheit = waterMeasurements.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
     const airMeasurementsFahrenheit = airMeasurements.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
     const airPredictionsFahrenheit = airPredictions.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
+    const waterPredictionsPercentile1Fahrenheit = waterPredictionsPercentile1.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
     const waterPredictionsPercentile5Fahrenheit = waterPredictionsPercentile5.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
     const waterPredictionsPercentile25Fahrenheit = waterPredictionsPercentile25.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
     const waterPredictionsPercentile50Fahrenheit = waterPredictionsPercentile50.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
     const waterPredictionsPercentile75Fahrenheit = waterPredictionsPercentile75.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
     const waterPredictionsPercentile95Fahrenheit = waterPredictionsPercentile95.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
-    const waterPredictionsPercentileMinFahrenheit = waterPredictionsPercentileMin.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
-    const waterPredictionsPercentileMaxFahrenheit = waterPredictionsPercentileMax.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
+    const waterPredictionsPercentile99Fahrenheit = waterPredictionsPercentile99.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
     const twcMedianFahrenheit = twcMedian.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
     const twcP5Fahrenheit = twcP5.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
     const twcP25Fahrenheit = twcP25.map(([time, celsius]) => [time, +toFahrenheit(celsius).toFixed(1)]);
@@ -749,11 +741,11 @@ const fetchAndFilterData = async () => {
     const futureAirPredictionsFahrenheit = airPredictionsFahrenheit.filter(([time]) => time >= Date.now());
 
     /*
-      We do not interpolate min and max since they are only for the box plot,
+      We do not interpolate p1 and p99 since they are only for the box plot,
       so those timestamps are genuine lead times. For the box plot, we want to
       filter to remove the interpolated values.
     */
-    const boxplotTimestampSet = new Set(waterPredictionsPercentileMaxFahrenheit.map(([time]) => time));
+    const boxplotTimestampSet = new Set(waterPredictionsPercentile1Fahrenheit.map(([time]) => time));
     const boxplotWaterPredictionsPercentile5Fahrenheit = waterPredictionsPercentile5Fahrenheit.filter(([time]) => boxplotTimestampSet.has(time));
     const boxplotWaterPredictionsPercentile25Fahrenheit = waterPredictionsPercentile25Fahrenheit.filter(([time]) => boxplotTimestampSet.has(time));
     const boxplotWaterPredictionsPercentile50Fahrenheit = waterPredictionsPercentile50Fahrenheit.filter(([time]) => boxplotTimestampSet.has(time));
@@ -797,8 +789,8 @@ const fetchAndFilterData = async () => {
     });
 
     // === Calculate bounds for the box plot chart ===
-    // Fences from min to max
-    const boxPlotBoundsFahrenheit = waterPredictionsPercentileMinFahrenheit.map((point, index) => {
+    // Fences from p5 to p95
+    const boxPlotBoundsFahrenheit = waterPredictionsPercentile1Fahrenheit.map((point, index) => {
       const time = point[0];
       const low = boxplotWaterPredictionsPercentile5Fahrenheit[index][1];
       const q1 = boxplotWaterPredictionsPercentile25Fahrenheit[index][1];
@@ -1004,8 +996,8 @@ const fetchAndFilterData = async () => {
         marker: { enabled: false },
       },
       {
-        name: 'Maximum',
-        data: waterPredictionsPercentileMaxFahrenheit,
+        name: '99th Percentile',
+        data: waterPredictionsPercentile99Fahrenheit,
         type: "line",
         color: chartColors.crpsBoxPlot,
         lineWidth: 0,
@@ -1035,8 +1027,8 @@ const fetchAndFilterData = async () => {
         fillColor: 'rgba(74,144,226,0.35)'
       },
       {
-        name: 'Minimum',
-        data: waterPredictionsPercentileMinFahrenheit,
+        name: '1st Percentile',
+        data: waterPredictionsPercentile1Fahrenheit,
         type: "line",
         color: chartColors.crpsBoxPlot,
         lineWidth: 0,
@@ -1064,14 +1056,13 @@ const parseCSV = (csvText) => {
   const waterMeasurements = [];
   const airMeasurements = [];
   const airPredictions = [];
-  const waterPredictionsPercentile5= [];
+  const waterPredictionsPercentile1 = [];
+  const waterPredictionsPercentile5 = [];
   const waterPredictionsPercentile25 = [];
   const waterPredictionsPercentile50 = [];
   const waterPredictionsPercentile75 = [];
   const waterPredictionsPercentile95 = [];
-  const waterPredictionsPercentileMin = [];
-  const waterPredictionsPercentileMax = [];
-
+  const waterPredictionsPercentile99 = [];
 
   rows.forEach((row, index) => {
     // Skip the header row
@@ -1082,13 +1073,13 @@ const parseCSV = (csvText) => {
       waterMeasurementValue,
       airMeasurementValue,
       airPredictionValue,
+      percentile1Value,
       percentile5Value,
       percentile25Value,
       percentile50Value,
       percentile75Value,
       percentile95Value,
-      minValue,
-      maxValue
+      percentile99Value,
     ] = row;
     // Parse timestamp as UTC
     const [year, month, day, hour, minute, second] = timestamp.split(/[- :]/).map(Number);
@@ -1105,6 +1096,9 @@ const parseCSV = (csvText) => {
       if (airPredictionValue && !isNaN(+airPredictionValue)) {
         airPredictions.push([localDate.getTime(), +airPredictionValue]);
       }
+      if (percentile1Value && !isNaN(+percentile1Value)) {
+        waterPredictionsPercentile1.push([localDate.getTime(), +percentile1Value]);
+      }
       if (percentile5Value && !isNaN(+percentile5Value)) {
         waterPredictionsPercentile5.push([localDate.getTime(), +percentile5Value]);
       }
@@ -1120,11 +1114,8 @@ const parseCSV = (csvText) => {
       if (percentile95Value && !isNaN(+percentile95Value)) {
         waterPredictionsPercentile95.push([localDate.getTime(), +percentile95Value]);
       }
-      if (minValue && !isNaN(+minValue)) {
-        waterPredictionsPercentileMin.push([localDate.getTime(), +minValue]);
-      }
-      if (maxValue && !isNaN(+maxValue)) {
-        waterPredictionsPercentileMax.push([localDate.getTime(), +maxValue]);
+      if (percentile99Value && !isNaN(+percentile99Value)) {
+        waterPredictionsPercentile99.push([localDate.getTime(), +percentile99Value]);
       }
     }
   });
@@ -1133,13 +1124,13 @@ const parseCSV = (csvText) => {
     waterMeasurements,
     airMeasurements,
     airPredictions,
+    waterPredictionsPercentile1,
     waterPredictionsPercentile5,
     waterPredictionsPercentile25,
     waterPredictionsPercentile50,
     waterPredictionsPercentile75,
     waterPredictionsPercentile95,
-    waterPredictionsPercentileMin,
-    waterPredictionsPercentileMax
+    waterPredictionsPercentile99,
   };
 }; // end parseRibbonCSV
 
