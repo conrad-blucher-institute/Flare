@@ -145,6 +145,59 @@ const ribbonChartOptions = ref({});
 const secondRibbonChartOptions = ref({});
 const boxChartOptions = ref({});
 
+const plotLinesThresholds = () => {
+  /*
+    creates the common plot line thresholds for all charts,
+    which are the sea turtle, tcrc action, and fisheries water temperature thresholds
+
+    NOTE: the vertical 'now' line also is a plot line, but is not included
+    in this function since this only deals with the horizontal threshold lines
+  */
+
+  const labelStyle = {
+    color: "#0f4f66",
+    fontSize: isSmallScreen ? "12px" : "16px",
+    fontFamily: "Arial",
+    fontWeight: "bold",
+  }
+
+  return [
+    {
+      // sea turtle threshold
+      color: "#C00000",
+      width: 2,
+      value: 50,  // in fahrenheit
+      dashStyle: "Dash",
+      label: {
+        text: "Sea Turtle Water Temperature Threshold",
+        style: labelStyle,
+      },
+    },
+    {
+      // tcrc action threshold
+      color: "red",
+      width: 2,
+      value: 46.4,  // in fahrenheit
+      dashStyle: "Dash",
+      label: {
+        text: "TCRC Action Threshold",
+        style: labelStyle,
+      },
+    },
+    {
+      // fisheries threshold
+      color: "#720000",
+      width: 2,
+      value: 40,  // in fahrenheit
+      dashStyle: "Dash",
+      label: {
+        text: "Fisheries Water Temperature Threshold",
+        style: labelStyle,
+      },
+    },
+  ]
+}
+
 // Chart function for first chart that changes based on screen size
 // ribbon graph
 const buildRibbonChart = (isSmallScreen, chartTitle) => {
@@ -292,37 +345,7 @@ const buildRibbonChart = (isSmallScreen, chartTitle) => {
       tickInterval: 10, // Major ticks every 10 units
       softMin: 30,  // softMin for y axis
       softMax: 90,  // softMax for y axis
-      plotLines: [
-        {
-          color: "red",
-          width: 2,
-          value: 46.4,
-          dashStyle: "Dash",
-          label: {
-            text: "Sea Turtle Water Temperature Threshold",
-            style: {
-              color: "#0f4f66",
-              fontSize: isSmallScreen ? "12px" : "16px",
-              fontWeight: "bold",
-            },
-          },
-        },
-        {
-          color: "#720000",
-          width: 2,
-          value: 40,
-          dashStyle: "Dash",
-          label: {
-            text: "Fisheries Water Temperature Threshold",
-            style: {
-              color: "#0f4f66",
-              fontSize: isSmallScreen ? "12px" : "16px",
-              fontFamily: "Arial",
-              fontWeight: "bold",
-            },
-          },
-        },
-      ],
+      plotLines: plotLinesThresholds(),
     },
     plotOptions: {
       line: {
@@ -559,38 +582,7 @@ const buildBoxChart = (isSmallScreen) => {
             fontSize: isSmallScreen ? "12px" : "20px", 
         },
       },
-      plotLines: [
-        {
-          color: "red",
-          width: 2,
-          value: 46.4,
-          dashStyle: "Dash",
-          label: {
-            text: "Sea Turtle Water Temperature Threshold",
-            style: {
-              color: "#0f4f66",
-              fontSize: isSmallScreen ? "12px" : "16px",
-              fontWeight: "bold",
-            },
-          },
-        },
-        {
-          color: "#720000",
-          width: 2,
-          value: 40,
-          dashStyle: "Dash",
-          label: {
-            text: "Fisheries Water Temperature Threshold",
-            style: {
-              color: "#0f4f66",
-              fontSize: isSmallScreen ? "12px" : "16px",
-              fontFamily: "Arial",
-              fontWeight: "bold",
-            },
-          },
-        },
-      ],
-      // Let Highcharts auto-calculate range with some padding
+      plotLines: plotLinesThresholds(),
     },
     series: [], // Placeholder for data, dynamically updated
     tooltip: {
