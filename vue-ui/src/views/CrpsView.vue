@@ -145,6 +145,8 @@ const ribbonChartOptions = ref({});
 const secondRibbonChartOptions = ref({});
 const boxChartOptions = ref({});
 
+// TODO: make this reusable across many different pages
+// and allow the pages to request what thresholds they want
 const plotLinesThresholds = () => {
   /*
     creates the common plot line thresholds for all charts,
@@ -1489,7 +1491,7 @@ onMounted(() => {
             <br>
 
             <p class="leading-relaxed">
-              The <strong>points beyond the whiskers</strong> show the <strong>minimum</strong> and <strong>maximum predicted temperatures</strong>.
+              The <strong>points beyond the whiskers</strong> show the <strong>1st percentile</strong> and <strong>99th percentile predicted temperatures</strong>.
             </p>
           </div>
           <hr class="border-t border-dark-text">
@@ -1520,7 +1522,7 @@ onMounted(() => {
             </h3>
 
             <p class="leading-relaxed">
-              The minimum and maximum points represent the <strong>most extreme AI predictions</strong>. 
+              The 1st and 99th percentile points represent the <strong>most extreme AI predictions</strong>. 
               These may be <i>influenced</i> by <strong>only a small number of predictions</strong> and are also <i>driven</i> by 
               <strong><i>air temperature predictions</i></strong>. 
               Interpret these points alongside the ranges displayed by the boxes rather than on their own.
