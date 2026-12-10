@@ -936,7 +936,7 @@ const fetchAndFilterData = async () => {
         data: twcInnerRibbon,
         color: chartColors.twcInnerRibbon,              // fill color
         lineColor: chartColors.twcInnerRibbonOutline,   // outline color
-        lineWidth: 1,
+        lineWidth: 0.5,
         marker: { enabled: false },
         zIndex: 1,
         visible: false, // hidden until the user clicks it in the legend
@@ -947,7 +947,7 @@ const fetchAndFilterData = async () => {
         data: twcOuterRibbon,
         color: chartColors.twcOuterRibbon,              // fill color
         lineColor: chartColors.twcInnerRibbonOutline,   // outline color
-        lineWidth: 1,
+        lineWidth: 0.5,
         marker: { enabled: false },
         zIndex: 0,
         visible: false, // hidden until the user clicks it in the legend
