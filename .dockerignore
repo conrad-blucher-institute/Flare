@@ -1,3 +1,7 @@
 # Ignore all node_modules directories in the project
 **/node_modules
 .git
+
+# Ignore local Python virtual environments and bytecode caches
+**/venv
+**/__pycache__
