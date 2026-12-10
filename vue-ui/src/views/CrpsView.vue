@@ -128,11 +128,15 @@ const chartColors = {
   crpsMedian: '#000000',         // black
   crpsInnerRibbon: '#9ACDFF',    // dark blue
   crpsOuterRibbon: '#DDEEFF',    // light blue
+  crpsInnerRibbonOutline: '#5EB0F2', // a bit darker than crpsInnerRibbon
+  crpsOuterRibbonOutline: '#A1CBF5', // a bit darker than crpsOuterRibbon
   crpsBoxPlot: '#4A90E2',        // blue
   ndfd: '#C000C0',               // purple
   twcMedian: 'orange',           // orange
   twcInnerRibbon: '#FFD996',     // dark orange
   twcOuterRibbon: '#FFF0D5',     // light orange
+  twcInnerRibbonOutline: '#F2BC5E', // a bit darker than twcInnerRibbon
+  twcOuterRibbonOutline: '#F5D7A1', // a bit darker than twcOuterRibbon
 }
 
 const missingDataWarningBanner = ref(MissingDataWarningBanner);
@@ -357,32 +361,25 @@ const buildRibbonChart = (isSmallScreen, chartTitle) => {
         this.points.forEach(point => {
 
             if (point.series.type === "arearange") {
-              if (point.series.name === "5th-95th Percentile") {  
+              // area ranges for ribbons
+              if (point.series.name.includes("5th-95th Percentile")) {
+                // for CRPS and TWC 5th-95th percentile ribbons
                 displayInfo += `
                     <span style="color:${point.color}">\u25CF</span>
                     <b>${point.series.name}</b><br>
                     &nbsp;&nbsp;High (95%): <b>${point.high.toFixed(1)}°F</b><br>
                     &nbsp;&nbsp;Low (5%): <b>${point.low.toFixed(1)}°F</b><br> `;
               }
-              else if (point.series.name === "25th-75th Percentile") {
+              else if (point.series.name.includes("25th-75th Percentile")) {
+                // for CRPS and TWC 25th-75th percentile ribbons
                 displayInfo += `
                     <span style="color:${point.color}">\u25CF</span>
                     <b>${point.series.name}</b><br>
                     &nbsp;&nbsp;High (75%): <b>${point.high.toFixed(1)}°F</b><br>
                     &nbsp;&nbsp;Low (25%): <b>${point.low.toFixed(1)}°F</b><br> `;
               }
-              else {
-                displayInfo += `
-                <span style="color:${point.color}">\u25CF</span>
-                    <b>${point.series.name}</b><br>
-                    &nbsp;&nbsp;High: <b>${point.high.toFixed(1)}°F</b><br>
-                    &nbsp;&nbsp;Low: <b>${point.low.toFixed(1)}°F</b><br> `;
-              }
-
-                
-
             } else {
-
+              // all other series
                 displayInfo += `
                     <span style="color:${point.color}">\u25CF</span>
                     ${point.series.name}: <b>${point.y.toFixed(1)}°F</b><br>`;
@@ -903,21 +900,23 @@ const fetchAndFilterData = async () => {
         name: '25th-75th Percentile',
         type: 'arearange',
         data: innerBoundsFahrenheit,
-        color: chartColors.crpsInnerRibbon,
+        color: chartColors.crpsInnerRibbon,              // fill color
+        lineColor: chartColors.crpsInnerRibbonOutline,   // outline color
         lineWidth: 1,
         marker: { enabled: false },
         zIndex: 3,
-        fillOpacity: 0.7,
+        fillOpacity: 0.5,
       },
       {
         name: '5th-95th Percentile',
         type: 'arearange',
         data: outerBoundsFahrenheit,
-        color: chartColors.crpsOuterRibbon,
+        color: chartColors.crpsOuterRibbon,              // fill color
+        lineColor: chartColors.crpsOuterRibbonOutline,   // outline color
         lineWidth: 1,
         marker: { enabled: false },
         zIndex: 2,
-        fillOpacity: 0.7,
+        fillOpacity: 0.5,
       },
       // TODO: make common series lines then reuse them across different charts
       // and make common chart options to clean up the code
@@ -935,8 +934,9 @@ const fetchAndFilterData = async () => {
         name: 'TWC 25th-75th Percentile',
         type: 'arearange',
         data: twcInnerRibbon,
-        color: chartColors.twcInnerRibbon,
-        lineWidth: 1,
+        color: chartColors.twcInnerRibbon,              // fill color
+        lineColor: chartColors.twcInnerRibbonOutline,   // outline color
+        lineWidth: 0.5,
         marker: { enabled: false },
         zIndex: 1,
         visible: false, // hidden until the user clicks it in the legend
@@ -945,8 +945,9 @@ const fetchAndFilterData = async () => {
         name: 'TWC 5th-95th Percentile',
         type: 'arearange',
         data: twcOuterRibbon,
-        color: chartColors.twcOuterRibbon,
-        lineWidth: 1,
+        color: chartColors.twcOuterRibbon,              // fill color
+        lineColor: chartColors.twcInnerRibbonOutline,   // outline color
+        lineWidth: 0.5,
         marker: { enabled: false },
         zIndex: 0,
         visible: false, // hidden until the user clicks it in the legend
