@@ -84,10 +84,10 @@
 
     <!-- Footer -->
     <footer class="bg-navy-blue py-6 text-center h-[200px] lg:h-[300px]">
-      <div class="flex justify-center gap-2 lg:gap-10">
-        <img src="@/assets/images/Semaphore-Logo.png" alt="Semaphore Logo" class="w-[100px] lg:w-[200px] lg:h-[200px]">
-        <img src="@/assets/images/CBI-Logo.png" alt="Conrad Blutcher Institute Logo" class="w-[230px] h-[75px] pt-5 lg:pt-10 lg:w-[550px] lg:h-[150px]">
-         <img src="@/assets/images/CDL-Logo.png" alt="Coastal Dynamics Lab Logo" class=" lg:pt-3 lg:w-[190px] lg:h-[200px]">
+      <div class="flex justify-center items-center lg:items-stretch gap-4 lg:gap-10">
+        <img src="@/assets/images/Semaphore-Logo.png" alt="Semaphore Logo" class="w-[80px] lg:w-[200px] lg:h-[200px]">
+        <img src="@/assets/images/CBI-Logo.png" alt="Conrad Blutcher Institute Logo" class="w-[165px] h-auto lg:pt-10 lg:w-[550px] lg:h-[150px]">
+         <img src="@/assets/images/CDL-Logo.png" alt="Coastal Dynamics Lab Logo" class="w-[80px] lg:pt-3 lg:w-[190px] lg:h-[200px]">
       </div>
       <p class="mt-4 text-sm text-gray-300">
         &copy; 2024 Flare. Powered by
