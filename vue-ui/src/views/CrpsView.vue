@@ -1244,7 +1244,7 @@ onMounted(() => {
       <!-- Chart -->
       <div class="chart lg:col-span-4 relative border sm:w-full ">
         <div class="w-full overflow-x-auto">
-          <div class="flex flex-col px-4 pt-4 pb-4 lg:pb-0 min-w-[1000px] h-[500px] lg:h-[700px] lg:min-h-[650px]">
+          <div class="flex flex-col px-4 pt-4 pb-4 lg:pb-0 min-w-[1000px] h-[700px] lg:min-h-[650px]">
             <Chart class="w-full flex-1 min-h-0" :options="ribbonChartOptions" />
             <ToggleLegendItemsText />
           </div>
@@ -1334,7 +1334,7 @@ onMounted(() => {
       <!-- Chart -->
       <div class="chart-2 lg:col-span-4 relative border sm:w-full ">
         <div class="w-full overflow-x-auto">
-          <div class="flex flex-col px-4 pt-4 pb-4 lg:pb-0 min-w-[1000px] h-[500px] lg:h-[700px] lg:min-h-[650px]">
+          <div class="flex flex-col px-4 pt-4 pb-4 lg:pb-0 min-w-[1000px] h-[700px] lg:min-h-[650px]">
             <Chart class="w-full flex-1 min-h-0" :options="secondRibbonChartOptions" />
             <ToggleLegendItemsText />
           </div>
@@ -1437,7 +1437,7 @@ onMounted(() => {
       <!-- Chart -->
       <div class="chart-3 lg:col-span-4 relative border sm:w-full ">
         <div class="w-full overflow-x-auto">
-          <div class="flex flex-col px-4 pt-4 pb-4 lg:pb-0 min-w-[1000px] h-[500px] lg:h-[700px] lg:min-h-[650px]">
+          <div class="flex flex-col px-4 pt-4 pb-4 lg:pb-0 min-w-[1000px] h-[700px] lg:min-h-[650px]">
             <Chart class="w-full flex-1 min-h-0" :options="boxChartOptions" />
             <ToggleLegendItemsText />
           </div>
