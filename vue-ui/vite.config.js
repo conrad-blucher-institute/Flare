@@ -30,7 +30,7 @@ function serveCsvData() {
 
     res.setHeader('Content-Type', 'text/csv; charset=utf-8')
     res.setHeader('Cache-Control', 'no-cache') // always pick up freshly generated CSVs
-    fs.createReadStream(filePath).pipe(res)
+    fs.createReadStream(filePath).on('error', next).pipe(res) //make sure any problem reading is passed to the next middleware instead of crashing the server
   }
 
   return {
