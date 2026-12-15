@@ -22,10 +22,10 @@ const { chartOptions, missingDataWarningBanner } = useMagnolia()
 </script>
 
 <template>
-	<div class="overflow-hidden bg-primary-bg text-dark-text font-main">
-		<ChartBanner title="Water Level Trends and Predictions for Magnolia Beach, TX" />
-		<MissingDataWarningBanner ref="missingDataWarningBanner" />
-		<ChartSection :chartOptions="chartOptions" :graphInfo="graphInfo" />
-		<ChartFooter :links="footerLinks" :logos="footerLogos" />
-	</div>
+  <div class="overflow-hidden bg-primary-bg text-dark-text font-main">
+    <ChartBanner title="Water Level Trends and Predictions for Magnolia Beach, TX" />
+    <MissingDataWarningBanner ref="missingDataWarningBanner" />
+    <ChartSection :chartOptions="chartOptions" :graphInfo="graphInfo" />
+    <ChartFooter :links="footerLinks" :logos="footerLogos" />
+  </div>
 </template>
