@@ -284,7 +284,7 @@ const buildRibbonChart = (isSmallScreen, chartTitle) => {
         },
         useHTML: true,
         style: {
-          fontSize: isSmallScreen ? "10px" : "16px", 
+          fontSize: isSmallScreen ? "12px" : "16px", 
           fontFamily: "Arial",
           color: "#0f4f66",
           whiteSpace: "nowrap",
@@ -426,7 +426,7 @@ const buildRibbonChart = (isSmallScreen, chartTitle) => {
                 
       },
       style: {
-        fontSize: isSmallScreen ? "10px" : "16px", 
+        fontSize: isSmallScreen ? "12px" : "16px", 
         padding: isSmallScreen ? "5px" : "8px", 
         color: "#0f4f66",
         fontFamily: "Arial",
@@ -807,7 +807,7 @@ const fetchAndFilterData = async () => {
         data: waterMeasurementsFahrenheit,
         type: "line",
         color: chartColors.waterMeasurements,
-        lineWidth: isSmallScreen ? 1 : 2,
+        lineWidth: isSmallScreen ? 1.9 : 2,
         zIndex: 1, // Ensure this is in front of the bounds
         marker: { enabled: false },
       },
@@ -816,7 +816,7 @@ const fetchAndFilterData = async () => {
         data: airMeasurementsFahrenheit,
         type: "line",
         color: chartColors.airMeasurements,
-        lineWidth: isSmallScreen ? 1 : 2,
+        lineWidth: isSmallScreen ? 1.9 : 2,
         zIndex: 1,
         marker: { enabled: false },
       },
@@ -826,7 +826,7 @@ const fetchAndFilterData = async () => {
         type: "line",
         color: chartColors.ndfd,
         dashStyle: "Dash",
-        lineWidth: isSmallScreen ? 1 : 2,
+        lineWidth: isSmallScreen ? 1.9 : 2,
         zIndex: 1, // Ensure this is in front of the bounds
         marker: { enabled: false },
       },
@@ -846,7 +846,7 @@ const fetchAndFilterData = async () => {
         type: "line",
         dashStyle: "Dash",
         color: chartColors.twcMedian,
-        lineWidth: isSmallScreen ? 1 : 2,
+        lineWidth: isSmallScreen ? 1.9 : 2,
         zIndex: 1,
         marker: { enabled: false },
       }
@@ -857,7 +857,7 @@ const fetchAndFilterData = async () => {
         data: waterMeasurementsFahrenheit,
         type: "line",
         color: chartColors.waterMeasurements,
-        lineWidth: isSmallScreen ? 1 : 2,
+        lineWidth: isSmallScreen ? 1.9 : 2,
         zIndex: 4,
         marker: { enabled: false },
       },
@@ -866,7 +866,7 @@ const fetchAndFilterData = async () => {
         data: airMeasurementsFahrenheit,
         type: "line",
         color: chartColors.airMeasurements,
-        lineWidth: isSmallScreen ? 1 : 2,
+        lineWidth: isSmallScreen ? 1.9 : 2,
         zIndex: 4,
         marker: { enabled: false },
       },
@@ -876,7 +876,7 @@ const fetchAndFilterData = async () => {
         type: "line",
         color: chartColors.ndfd,
         dashStyle: "Dash",
-        lineWidth: isSmallScreen ? 1 : 2,
+        lineWidth: isSmallScreen ? 1.9 : 2,
         zIndex: 4,
         marker: { enabled: false },
       },
@@ -920,7 +920,7 @@ const fetchAndFilterData = async () => {
         type: "line",
         dashStyle: "Dash",
         color: chartColors.twcMedian,
-        lineWidth: isSmallScreen ? 1 : 2,
+        lineWidth: isSmallScreen ? 1.9 : 2,
         zIndex: 5,
         marker: { enabled: false },
       },
@@ -954,7 +954,7 @@ const fetchAndFilterData = async () => {
         data: waterMeasurementsFahrenheit,
         type: "line",
         color: chartColors.waterMeasurements,
-        lineWidth: isSmallScreen ? 1 : 2,
+        lineWidth: isSmallScreen ? 1.9 : 2,
         zIndex: 1, // Ensure this is in front of the bounds
         marker: { enabled: false },
       },
@@ -963,7 +963,7 @@ const fetchAndFilterData = async () => {
         data: airMeasurementsFahrenheit,
         type: "line",
         color: chartColors.airMeasurements,
-        lineWidth: isSmallScreen ? 1 : 2,
+        lineWidth: isSmallScreen ? 1.9 : 2,
         zIndex: 1,
         marker: { enabled: false },
       },
@@ -985,7 +985,7 @@ const fetchAndFilterData = async () => {
         zIndex: 0,
         findnearestPoint: false,
         enablemouseTracking: false, // Disable tooltip for this series
-        lineWidth: isSmallScreen ? 1 : 2,
+        lineWidth: isSmallScreen ? 1.9 : 2,
         marker: { enabled: false },
       },
       {
@@ -994,7 +994,7 @@ const fetchAndFilterData = async () => {
         type: "line",
         dashStyle: "Dash",
         color: chartColors.twcMedian,
-        lineWidth: isSmallScreen ? 1 : 2,
+        lineWidth: isSmallScreen ? 1.9 : 2,
         zIndex: 1,
         marker: { enabled: false },
       },
@@ -1244,7 +1244,7 @@ onMounted(() => {
       <!-- Chart -->
       <div class="chart lg:col-span-4 relative border sm:w-full ">
         <div class="w-full overflow-x-auto">
-          <div class="flex flex-col px-4 pt-4 min-w-[600px] min-h-[350px] lg:min-w-[1000px] lg:h-[700px] lg:min-h-[650px]">
+          <div class="flex flex-col px-4 pt-4 pb-4 lg:pb-0 min-w-[1000px] h-[700px] lg:min-h-[650px]">
             <Chart class="w-full flex-1 min-h-0" :options="ribbonChartOptions" />
             <ToggleLegendItemsText />
           </div>
@@ -1334,7 +1334,7 @@ onMounted(() => {
       <!-- Chart -->
       <div class="chart-2 lg:col-span-4 relative border sm:w-full ">
         <div class="w-full overflow-x-auto">
-          <div class="flex flex-col px-4 pt-4 min-w-[600px] min-h-[350px] lg:min-w-[1000px] lg:h-[700px] lg:min-h-[650px]">
+          <div class="flex flex-col px-4 pt-4 pb-4 lg:pb-0 min-w-[1000px] h-[700px] lg:min-h-[650px]">
             <Chart class="w-full flex-1 min-h-0" :options="secondRibbonChartOptions" />
             <ToggleLegendItemsText />
           </div>
@@ -1437,7 +1437,7 @@ onMounted(() => {
       <!-- Chart -->
       <div class="chart-3 lg:col-span-4 relative border sm:w-full ">
         <div class="w-full overflow-x-auto">
-          <div class="flex flex-col px-4 pt-4 min-w-[600px] min-h-[350px] lg:min-w-[1000px] lg:h-[700px] lg:min-h-[650px]">
+          <div class="flex flex-col px-4 pt-4 pb-4 lg:pb-0 min-w-[1000px] h-[700px] lg:min-h-[650px]">
             <Chart class="w-full flex-1 min-h-0" :options="boxChartOptions" />
             <ToggleLegendItemsText />
           </div>
@@ -1618,7 +1618,7 @@ onMounted(() => {
   <!-- Footer -->
   <footer class="bg-navy-blue py-10 text-dark-text space-y-2">
     <!-- footer links -->
-    <div class="flex flex-col justify-center items-center text-white text-sm lg:text-lg">
+    <div class="flex flex-col justify-center items-center text-center px-4 lg:px-0 text-white text-sm lg:text-lg">
       <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0173920" target="_blank" class="hover:scale-110 transition-transform">
         <p>PLOS One: Publication Defining Cold Stunning Threshold</p>
       </a>

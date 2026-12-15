@@ -94,10 +94,10 @@ defineProps({
     <!-- always-visible handle -->
     <button
       @click="showInfoDrawer = !showInfoDrawer"
-      class="w-[calc(100%-2rem)] mx-4 rounded-lg bg-[#1895a3] text-white border-4 border-black shadow-xl py-3"
+      class="w-[calc(100%-2rem)] mx-4 rounded-lg bg-[#1895a3] text-white border-2 lg:border-4 border-black shadow-xl py-1 lg:py-3"
     >
-      <div class="w-12 h-1 bg-gray-300 rounded-full mx-auto mb-2"></div>
-      <div class="font-semibold text-xl">
+      <div class="w-12 h-1 bg-gray-300 rounded-full mx-auto mb-1 lg:mb-2"></div>
+      <div class="font-semibold text-base lg:text-xl">
         {{ showInfoDrawer ? "Hide Additional Information ▼" : "Additional Information ▲" }}
       </div>
     </button>
