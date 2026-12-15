@@ -13,6 +13,7 @@ import { ref, onMounted } from "vue"
 import "highcharts/modules/exporting"
 import "highcharts/modules/export-data"
 import "highcharts/modules/offline-exporting"
+import { metersToFeet } from "@/utils/unitConverter"
 
 
 // name of the file when downloading the csv
@@ -396,29 +397,6 @@ const parseData = (csvText) => {
 }
 
 
-const convertToFeet = (data) => {
-	/*
-		converts the water level data from meters to feet
-
-		NOTE: Hohonu is already in feet so only the magnolia predictions need to be converted
-
-		Args:
-			data (object) - An object with the parsed data for each series (hohonu, magnoliaTransform)
-		
-		Returns:
-			(object) - An object with the converted data for each series (hohonu, magnoliaTransform)
-	*/
-
-	const toFeet = (meters) => meters * 3.28084
-	const magnoliaTransform = data.magnoliaTransform.map(([time, value]) => [time, toFeet(value)])
-
-	return {
-		hohonu: data.hohonu,
-		magnoliaTransform,
-	}
-}
-
-
 const breakLargeGaps = (points, maxGap) => {
 	/*
 		inserts a null point between points that are too far apart,
@@ -508,8 +486,10 @@ export function useMagnolia() {
 			return
 		}
 
-		const parsedData = parseData(csvText)
-		const data = convertToFeet(parsedData)
+		const data = parseData(csvText)
+
+		// Hohonu is already in feet, so only the predictions need to be converted
+		data.magnoliaTransform = metersToFeet(data.magnoliaTransform)
 
 		// filter measurements to only be in the past
 		// and predictions to only be in the future
