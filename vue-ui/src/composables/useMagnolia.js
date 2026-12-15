@@ -20,6 +20,10 @@ const BASE_FILENAME = "Magnolia_Water_Levels"
 const csvURL = `${window.location.origin}/flare/csv-data/Magnolia.csv`
 
 
+// the longest time between 2 points, in ms, that a line will be drawn across
+const MAX_GAP = 3600 * 1000
+
+
 // colors of lines and text on the charts
 const chartColors = {
 	hohonu: 'blue',
@@ -415,6 +419,39 @@ const convertToFeet = (data) => {
 }
 
 
+const breakLargeGaps = (points, maxGap) => {
+	/*
+		inserts a null point between points that are too far apart,
+		so the chart line breaks instead of stretching over missing data
+
+		NOTE: Blank CSV cells can't be used to find gaps, since the measurements and
+		predictions have different intervals and leave blanks in each other's rows
+		when the data is combined. Instead, we check the time between points
+		and insert a null point if the gap is too large.
+
+		Args:
+			points (array) - The [time, value] points of a series, sorted by time
+			maxGap (int) - The longest time between 2 points to draw a line across, in ms
+
+		Returns:
+			(array) - The points with a null point added in each large gap
+	*/
+
+	// flatMap lets each point return 1 or 2 points, then flattens them all into one array
+	return points.flatMap((point, i) => {
+		// the first point has no previous point, so prev is undefined and there is no gap to check
+		const prev = points[i - 1]
+
+		// compare the time between the current point and the previous point to see if it's too large
+		const isLargeGap = prev && point[0] - prev[0] > maxGap
+
+		// Highcharts breaks the line at null values, so for a large gap, add a null
+		// point 1 ms after the previous point. Otherwise, keep the point as is
+		return isLargeGap ? [[prev[0] + 1, null], point] : [point]
+	})
+}
+
+
 const chartSeries = (data) => ([
 	/*
 		creates the series for the chart with the specified data
@@ -475,6 +512,10 @@ export function useMagnolia() {
 		const now = Date.now()
 		data.hohonu = data.hohonu.filter(([time]) => time <= now)
 		data.magnoliaTransform = data.magnoliaTransform.filter(([time]) => time >= now)
+
+		// break the lines where data is missing
+		data.hohonu = breakLargeGaps(data.hohonu, MAX_GAP)
+		data.magnoliaTransform = breakLargeGaps(data.magnoliaTransform, MAX_GAP)
 
 		chartOptions.value = {
 			...buildChart('line', 'Magnolia Water Level Predictions'),
