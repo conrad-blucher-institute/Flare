@@ -1053,7 +1053,7 @@ onMounted(() => {
     <!-- Footer -->
     <footer class="bg-navy-blue py-10 text-dark-text space-y-2">
       <!-- List of oraganizations -->
-        <div class="flex flex-col justify-center items-center text-white text-sm lg:text-lg">
+        <div class="flex flex-col justify-center items-center text-center px-4 lg:px-0 text-white text-sm lg:text-lg">
           <a href="https://static1.squarespace.com/static/60ee26930d31b147a7fce6bc/t/6a863c88f67b6e4fcd91f5b3/1787182216275/Ayesha_Khan_Mar_18_TCRC_Workshop_+ESB_slides-2.pdf" target="_blank" class="hover:scale-110 transition-transform">
             <p>Information on ESB Model Development</p>
           </a>

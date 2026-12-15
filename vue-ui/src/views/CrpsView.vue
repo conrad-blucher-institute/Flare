@@ -1618,7 +1618,7 @@ onMounted(() => {
   <!-- Footer -->
   <footer class="bg-navy-blue py-10 text-dark-text space-y-2">
     <!-- footer links -->
-    <div class="flex flex-col justify-center items-center text-white text-sm lg:text-lg">
+    <div class="flex flex-col justify-center items-center text-center px-4 lg:px-0 text-white text-sm lg:text-lg">
       <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0173920" target="_blank" class="hover:scale-110 transition-transform">
         <p>PLOS One: Publication Defining Cold Stunning Threshold</p>
       </a>
