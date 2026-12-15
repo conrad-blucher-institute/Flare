@@ -493,7 +493,11 @@ export function useMagnolia() {
 			missingDataWarningBanner - the missing data banner that checks for missing
 				data from chartOptions
 	*/
-	const chartOptions = ref({})
+	// initialize the chart options with empty series
+	const chartOptions = ref({
+ 		...buildChart('line', 'Magnolia Water Level Predictions'),
+ 		series: chartSeries({ hohonu: [], magnoliaTransform: [] }),
+ 	})
 	const missingDataWarningBanner = ref(null)
 
 	const loadCharts = async() => {
@@ -517,6 +521,7 @@ export function useMagnolia() {
 		data.hohonu = breakLargeGaps(data.hohonu, MAX_GAP)
 		data.magnoliaTransform = breakLargeGaps(data.magnoliaTransform, MAX_GAP)
 
+		// update the chart options with the new data
 		chartOptions.value = {
 			...buildChart('line', 'Magnolia Water Level Predictions'),
 			series: chartSeries(data),
