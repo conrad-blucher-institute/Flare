@@ -33,26 +33,6 @@ const chartColors = {
 }
 
 
-const chartProps = (type) => ({
-  /*
-    chart properties
-
-    Args:
-      type (str) - The type of chart to create (line, bar, etc.)
-    
-    Returns:
-      (object) - The common chart options for the specified chart type
-  */
-  type,
-  zoomType: "x",
-  backgroundColor: "white",
-  style: { fontFamily: "Arial" },
-  marginRight: 30,
-  marginTop: 100,
-  events: fullscreenTooltipEvents,
-})
-
-
 const fullscreenTooltipEvents = {
   /* events to handle tooltip behavior when the chart is in fullscreen mode */
   fullscreenOpen: function () {
@@ -61,7 +41,19 @@ const fullscreenTooltipEvents = {
   fullscreenClose: function () {
     this.update({ tooltip: { outside: true } });
   },
-};
+}
+
+
+const chartProps = {
+  /* chart properties */
+  type: "line", // default chart type, each series item overrides this if needed
+  zoomType: "x",
+  backgroundColor: "white",
+  style: { fontFamily: "Arial" },
+  marginRight: 30,
+  marginTop: 100,
+  events: fullscreenTooltipEvents,
+}
 
 
 const titleProps = (text) => ({
@@ -70,7 +62,7 @@ const titleProps = (text) => ({
 
     Args:
       text (str) - The text to display in the title
-    
+
     Returns:
       (object) - The common title options with the specified title text
   */
@@ -173,7 +165,7 @@ const yAxisProps = {
     style: {
       fontSize: "16px",
       color: chartColors.textColor,
-      fontFamily: "Arial" 
+      fontFamily: "Arial"
     },
   },
   title: {
@@ -256,7 +248,7 @@ const tooltipHeader = (x) => {
 
     Args:
       x (int) - The current x value of the tooltip
-    
+
     Returns:
       (str) - The formatted tooltip header with the date and time
   */
@@ -298,15 +290,14 @@ const nowLineProps = () => {
 }
 
 
-const buildChart = (type, title) => ({
+const buildChart = (title) => ({
   /*
     builds a chart with the common options and returns it
 
     Args:
-      type (str) - The type of chart to create (line, bar, etc.)
       title (str) - The title of the chart
   */
-  chart: chartProps(type),
+  chart: chartProps,
   title: titleProps(title),
   exporting: exportingProps,
   legend: legendProps,
@@ -353,7 +344,7 @@ const parseData = (csvText) => {
 
     Args:
       csvText (str) - The CSV data as text
-    
+
     Returns:
       (object) - An object with the parsed data for each series (hohonu, magnoliaTransform)
   */
@@ -361,7 +352,7 @@ const parseData = (csvText) => {
   const lines = csvText.trim().split(/\r?\n/);
   const header = lines[0].split(",");
   const col = (name) => header.indexOf(name);
-  
+
   const data = {
     hohonu: [],
     magnoliaTransform: [],
@@ -436,7 +427,7 @@ const chartSeries = (data) => ([
 
     Args:
       data (object) - An object with the parsed data for each series (hohonu, magnoliaTransform)
-    
+
     Returns:
       (array) - An array of series objects for the chart
   */
@@ -473,7 +464,7 @@ export function useMagnolia() {
   */
   // initialize the chart options with empty series
   const chartOptions = ref({
-    ...buildChart('line', 'Magnolia Water Level Predictions'),
+    ...buildChart('Magnolia Water Level Predictions'),
     series: chartSeries({ hohonu: [], magnoliaTransform: [] }),
   })
   const missingDataWarningBanner = ref(null)
@@ -503,7 +494,7 @@ export function useMagnolia() {
 
     // update the chart options with the new data
     chartOptions.value = {
-      ...buildChart('line', 'Magnolia Water Level Predictions'),
+      ...buildChart('Magnolia Water Level Predictions'),
       series: chartSeries(data),
     }
   }
