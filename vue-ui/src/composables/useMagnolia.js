@@ -42,24 +42,24 @@ const chartProps = (type) => ({
 		Returns:
 			(object) - The common chart options for the specified chart type
 	*/
-  type,
-  zoomType: "x",
-  backgroundColor: "white",
-  style: { fontFamily: "Arial" },
-  marginRight: 30,
-  marginTop: 100,
-  events: fullscreenTooltipEvents,
+	type,
+	zoomType: "x",
+	backgroundColor: "white",
+	style: { fontFamily: "Arial" },
+	marginRight: 30,
+	marginTop: 100,
+	events: fullscreenTooltipEvents,
 })
 
 
 const fullscreenTooltipEvents = {
 	/* events to handle tooltip behavior when the chart is in fullscreen mode */
-  fullscreenOpen: function () {
-    this.update({ tooltip: { outside: false } });
-  },
-  fullscreenClose: function () {
-    this.update({ tooltip: { outside: true } });
-  },
+	fullscreenOpen: function () {
+		this.update({ tooltip: { outside: false } });
+	},
+	fullscreenClose: function () {
+		this.update({ tooltip: { outside: true } });
+	},
 };
 
 
@@ -73,47 +73,47 @@ const titleProps = (text) => ({
 		Returns:
 			(object) - The common title options with the specified title text
 	*/
-  text: text,
-  style: {
-    fontSize: "28px",
-    fontWeight: "bold",
-    color: chartColors.textColor,
-  },
-  useHTML: true,
-  align: "center",
+	text: text,
+	style: {
+		fontSize: "28px",
+		fontWeight: "bold",
+		color: chartColors.textColor,
+	},
+	useHTML: true,
+	align: "center",
 })
 
 
 const exportingProps = {
 	/* exporting properties */
-  enabled: true,
-  filename: `${BASE_FILENAME}`,
-  sourceWidth: 1600,
-  sourceHeight: 900,
-  scale: 1,
-  buttons: {
-    contextButton: {
-      menuItems: [
-        "viewFullscreen",
-        "separator",
-        "downloadPNG",
-        "downloadJPEG",
-        "downloadPDF",
-        "separator",
-        "downloadCSV",
-      ],
-    },
-  },
+	enabled: true,
+	filename: `${BASE_FILENAME}`,
+	sourceWidth: 1600,
+	sourceHeight: 900,
+	scale: 1,
+	buttons: {
+		contextButton: {
+			menuItems: [
+				"viewFullscreen",
+				"separator",
+				"downloadPNG",
+				"downloadJPEG",
+				"downloadPDF",
+				"separator",
+				"downloadCSV",
+			],
+		},
+	},
 }
 
 
 const legendProps = {
 	/* legend properties */
-  enabled: true,
-  align: "center",
-  verticalAlign: "bottom",
-  layout: "horizontal",
-  itemStyle: {
+	enabled: true,
+	align: "center",
+	verticalAlign: "bottom",
+	layout: "horizontal",
+	itemStyle: {
 		color: chartColors.textColor,
 		fontWeight: "normal",
 		fontSize: "14px"
@@ -123,30 +123,30 @@ const legendProps = {
 
 const xAxisProps = {
 	/* xAxis properties */
-  type: "datetime",
-  labels: {
-    formatter: function () {
-      const localDate = new Date(this.value)
-      const day = localDate.toLocaleDateString("en-US", { weekday: "short" })
-      const date = localDate.toLocaleDateString("en-US", { month: "short", day: "numeric" })
-      return `<span style="display: block; text-align: center; font-family: Arial;"><b>${day}</b><br>${date}</span>`
-    },
-    useHTML: true,
-    style: {
+	type: "datetime",
+	labels: {
+		formatter: function () {
+			const localDate = new Date(this.value)
+			const day = localDate.toLocaleDateString("en-US", { weekday: "short" })
+			const date = localDate.toLocaleDateString("en-US", { month: "short", day: "numeric" })
+			return `<span style="display: block; text-align: center; font-family: Arial;"><b>${day}</b><br>${date}</span>`
+		},
+		useHTML: true,
+		style: {
 			fontSize: "16px",
 			fontFamily: "Arial",
 			color: chartColors.textColor,
 			whiteSpace: "nowrap"
 		},
-  },
-  title: {
-    text: "Time",
-    style: {
+	},
+	title: {
+		text: "Time",
+		style: {
 			fontSize: "20px",
 			fontFamily: "Arial",
 			color: chartColors.textColor,
 		},
-  },
+	},
 	// Ensure ticks align to 12 AM
 	tickPositioner: function () {
 		const DAY = 24 * 3600 * 1000
@@ -168,22 +168,22 @@ const xAxisProps = {
 
 const yAxisProps = {
 	/* yAxis properties */
-  labels: {
-    style: {
+	labels: {
+		style: {
 			fontSize: "16px",
 			color: chartColors.textColor,
 			fontFamily: "Arial" 
 		},
-  },
-  title: {
-    text: "Height in feet (D2W)",
-    style: {
+	},
+	title: {
+		text: "Height in feet (D2W)",
+		style: {
 			color: chartColors.textColor,
 			fontSize: "20px"
 		},
-  },
-  startOnTick: true,
-  endOnTick: true,
+	},
+	startOnTick: true,
+	endOnTick: true,
 	reversed: true,
 	softMin: 3,
 	softMax: 9,
@@ -259,18 +259,18 @@ const tooltipHeader = (x) => {
 		Returns:
 			(str) - The formatted tooltip header with the date and time
 	*/
-  const localDate = new Date(x)
-  const date = localDate.toLocaleDateString("en-US", {
+	const localDate = new Date(x)
+	const date = localDate.toLocaleDateString("en-US", {
 		weekday: "long",
 		month: "short",
 		day: "numeric",
 		year: "numeric",
 	})
-  const time = localDate.toLocaleTimeString("en-US", {
+	const time = localDate.toLocaleTimeString("en-US", {
 		hour: "2-digit",
 		minute: "2-digit",
 	})
-  return `<b>Date: ${date}</b><br><b>Time: ${time}</b><br>`
+	return `<b>Date: ${date}</b><br><b>Time: ${time}</b><br>`
 }
 
 
@@ -358,8 +358,8 @@ const parseData = (csvText) => {
 	*/
 
 	const lines = csvText.trim().split(/\r?\n/);
-  const header = lines[0].split(",");
-  const col = (name) => header.indexOf(name);
+	const header = lines[0].split(",");
+	const col = (name) => header.indexOf(name);
 	
 	const data = {
 		hohonu: [],
@@ -385,11 +385,11 @@ const parseData = (csvText) => {
 
 		// extract the columns and push the data to the corresponding arrays
 		for (const [key, name] of Object.entries(keys)) {
-      const raw = values[col(name)]
-      if (raw && !isNaN(+raw)) {
+			const raw = values[col(name)]
+			if (raw && !isNaN(+raw)) {
 				data[key].push([time, +raw])
 			}
-    }
+		}
 	})
 
 	return data
@@ -495,9 +495,9 @@ export function useMagnolia() {
 	*/
 	// initialize the chart options with empty series
 	const chartOptions = ref({
- 		...buildChart('line', 'Magnolia Water Level Predictions'),
- 		series: chartSeries({ hohonu: [], magnoliaTransform: [] }),
- 	})
+		...buildChart('line', 'Magnolia Water Level Predictions'),
+		series: chartSeries({ hohonu: [], magnoliaTransform: [] }),
+	})
 	const missingDataWarningBanner = ref(null)
 
 	const loadCharts = async() => {
