@@ -531,7 +531,7 @@ export function useMagnolia() {
 	// load charts
 	onMounted(async() => {
 		await loadCharts()
-		missingDataWarningBanner.value.checkForMissingDataAndWarn([chartOptions.value])
+		missingDataWarningBanner.value?.checkForMissingDataAndWarn([chartOptions.value])
 	})
 
 	return { chartOptions, missingDataWarningBanner }
