@@ -13,7 +13,7 @@ import { ref, onMounted } from "vue"
 import "highcharts/modules/exporting"
 import "highcharts/modules/export-data"
 import "highcharts/modules/offline-exporting"
-import { metersToFeet } from "@/utils/unitConverter"
+import { metersToFeet } from "@/utils/seriesUnitConverter"
 
 
 // name of the file when downloading the csv

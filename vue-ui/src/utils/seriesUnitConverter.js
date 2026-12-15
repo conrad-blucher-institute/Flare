@@ -1,5 +1,5 @@
 /*
-	unitConverter.js
+	seriesUnitConverter.js
 
 	Utility functions for converting a data series between different units.
 	
