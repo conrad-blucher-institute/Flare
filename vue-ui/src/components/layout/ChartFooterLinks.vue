@@ -34,7 +34,7 @@ defineProps({
 
 
 <template>
-<div class="flex flex-col justify-center items-center text-white text-sm lg:text-lg">
+<div class="flex flex-col justify-center items-center text-center px-4 lg:px-0 text-white text-sm lg:text-lg">
   <!-- creates a footer link for each link -->
   <a v-for="(link, index) in links"
   :key="index"

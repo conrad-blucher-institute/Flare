@@ -44,7 +44,7 @@ defineProps({
   <!-- the chart takes up 4 of the 5 columns -->
   <div class="panel lg:col-span-4 relative border sm:w-full" :style="{ '--panel-bg': bgColor}">
     <div class="w-full overflow-x-auto">
-      <div class="flex flex-col p-4 min-w-[600px] min-h-[350px] lg:min-w-[1000px] lg:h-[700px] lg:min-h-[650px]">
+      <div class="flex flex-col p-4 min-w-[1000px] h-[700px] lg:min-h-[650px]">
         <Chart class="w-full flex-1 min-h-0" :options="chartOptions" />
         <ToggleLegendItemsText />
       </div>
