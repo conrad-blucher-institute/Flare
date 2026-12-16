@@ -9,309 +9,72 @@
   Created by: CJ Quintero
   Created on: 11/23/2026
 */
-import { ref, onMounted } from "vue"
 import "highcharts/modules/exporting"
 import "highcharts/modules/export-data"
 import "highcharts/modules/offline-exporting"
+import { ref, onMounted } from "vue"
 import { metersToFeet } from "@/utils/seriesUnitConverter"
-
+import {
+  DEFAULT_CHART_PROPS,
+  DEFAULT_EXPORT_PROPS,
+  DEFAULT_LEGEND_PROPS,
+  DEFAULT_NOW_LINE_PROPS,
+  DEFAULT_PLOT_PROPS,
+  DEFAULT_TITLE_PROPS,
+  DEFAULT_X_AXIS_PROPS,
+} from "@/config/globalChartDefaults"
+import {
+  DEFAULT_THRESHOLD_PROPS,
+  DEFAULT_TOOLTIP_PROPS,
+  DEFAULT_Y_AXIS_PROPS,
+} from "@/config/waterLevelChartDefaults"
 
 // name of the file when downloading the csv
 const BASE_FILENAME = "Magnolia_Water_Levels"
 const csvURL = `${window.location.origin}/flare/csv-data/Magnolia.csv`
 
-
 // the longest time between 2 points, in ms, that a line will be drawn across
 const MAX_GAP = 3600 * 1000
 
-
-// colors of lines and text on the charts
+// colors of lines on the charts
 const chartColors = {
   hohonu: 'blue',
   magnoliaTransform: 'purple',
-  textColor: '#0f4f66',
 }
 
-
-const fullscreenTooltipEvents = {
-  /* events to handle tooltip behavior when the chart is in fullscreen mode */
-  fullscreenOpen: function () {
-    this.update({ tooltip: { outside: false } });
-  },
-  fullscreenClose: function () {
-    this.update({ tooltip: { outside: true } });
-  },
-}
-
-
-const chartProps = {
-  /* chart properties */
-  type: "line", // default chart type, each series item overrides this if needed
-  zoomType: "x",
-  backgroundColor: "white",
-  style: { fontFamily: "Arial" },
-  marginRight: 30,
-  marginTop: 100,
-  events: fullscreenTooltipEvents,
-}
-
-
-const titleProps = (text) => ({
-  /*
-    title properties
-
-    Args:
-      text (str) - The text to display in the title
-
-    Returns:
-      (object) - The common title options with the specified title text
-  */
-  text: text,
-  style: {
-    fontSize: "28px",
-    fontWeight: "bold",
-    color: chartColors.textColor,
-  },
-  useHTML: true,
-  align: "center",
-})
-
-
-const exportingProps = {
-  /* exporting properties */
-  enabled: true,
-  filename: `${BASE_FILENAME}`,
-  sourceWidth: 1600,
-  sourceHeight: 900,
-  scale: 1,
-  buttons: {
-    contextButton: {
-      menuItems: [
-        "viewFullscreen",
-        "separator",
-        "downloadPNG",
-        "downloadJPEG",
-        "downloadPDF",
-        "separator",
-        "downloadCSV",
-      ],
-    },
-  },
-}
-
-
-const legendProps = {
-  /* legend properties */
-  enabled: true,
-  align: "center",
-  verticalAlign: "bottom",
-  layout: "horizontal",
-  itemStyle: {
-    color: chartColors.textColor,
-    fontWeight: "normal",
-    fontSize: "14px"
-  },
-}
-
-
-const xAxisProps = {
-  /* xAxis properties */
-  type: "datetime",
-  labels: {
-    formatter: function () {
-      const localDate = new Date(this.value)
-      const day = localDate.toLocaleDateString("en-US", { weekday: "short" })
-      const date = localDate.toLocaleDateString("en-US", { month: "short", day: "numeric" })
-      return `<span style="display: block; text-align: center; font-family: Arial;"><b>${day}</b><br>${date}</span>`
-    },
-    useHTML: true,
-    style: {
-      fontSize: "16px",
-      fontFamily: "Arial",
-      color: chartColors.textColor,
-      whiteSpace: "nowrap"
-    },
-  },
-  title: {
-    text: "Time",
-    style: {
-      fontSize: "20px",
-      fontFamily: "Arial",
-      color: chartColors.textColor,
-    },
-  },
-  // Ensure ticks align to 12 AM
-  tickPositioner: function () {
-    const DAY = 24 * 3600 * 1000
-    const positions = []
-    const timezoneOffset = new Date().getTimezoneOffset() * 60 * 1000
-    let tick = Math.floor((this.min - timezoneOffset) / DAY) * DAY + timezoneOffset
-
-    // stop on the first tick past the last data point
-    positions.push(tick)
-    while (tick < this.max) {
-      tick += 2 * DAY  // x axis ticks every 2 days
-      positions.push(tick)
-    }
-    return positions
-  },
-  endOnTick: true,
-}
-
-
-const yAxisProps = {
-  /* yAxis properties */
-  labels: {
-    style: {
-      fontSize: "16px",
-      color: chartColors.textColor,
-      fontFamily: "Arial"
-    },
-  },
-  title: {
-    text: "Height in feet (D2W)",
-    style: {
-      color: chartColors.textColor,
-      fontSize: "20px"
-    },
-  },
-  startOnTick: true,
-  endOnTick: true,
-  reversed: true,
-  softMin: 3,
-  softMax: 9,
-}
-
-
-const plotProps = {
-  /* plot properties */
-  series: {
-    marker: {
-      enabled: false,
-      lineWidth: 1,
-    },
-    states: {
-      inactive: { opacity: 1 }  // do not dim other series when hovering over one
-    }
-  },
-  area: {
-    states: {
-      hover: {
-        lineWidth: 4,
-      }
-    },
-  }
-}
-
-
-const thresholdProps = {
-  /* plotLines properties for the threshold line */
-  value: 5,
-  color: "red",
-  dashStyle: "Dash",
-  width: 2,
-  zIndex: 4,  // draw above the series lines
-  label: {
-    text: "Approximate water level that can lead to flooding on nearby Ocean Drive.",
-    align: "left",
-    x: 10,
-    y: -6,  // sit just above the line instead of on it
-    style: {
-      color: chartColors.textColor,
-      fontSize: "14px",
-      fontFamily: "Arial",
-    },
-  },
-}
-
-
-const tooltipProps = {
-  /* tooltip properties */
-  outside: true,
-  shared: false,
-  crosshairs: true,
-  style: {
-    fontSize: "14px",
-    padding: "8px",
-    color: chartColors.textColor,
-    fontFamily: "Arial",
-  },
-  formatter: function () {
-    return tooltipHeader(this.x) + `<b>${this.series.name}:</b> ${this.y.toFixed(1)} ft`
-  },
-}
-
-
-const tooltipHeader = (x) => {
-  /*
-    tooltip options for all charts
-
-    Args:
-      x (int) - The current x value of the tooltip
-
-    Returns:
-      (str) - The formatted tooltip header with the date and time
-  */
-  const localDate = new Date(x)
-  const date = localDate.toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  })
-  const time = localDate.toLocaleTimeString("en-US", {
-    hour: "2-digit",
-    minute: "2-digit",
-  })
-  return `<b>Date: ${date}</b><br><b>Time: ${time}</b><br>`
-}
-
-
-const nowLineProps = () => {
-  /* vertical line marking the current time, labeled with the date and time */
-  const now = new Date()
-
-  return {
-    color: "red",
-    width: 2,
-    value: now.getTime(),
-    dashStyle: "Solid",
-    zIndex: 5,
-    label: {
-      text: 'Now',
-      y: 20,
-      style: {
-        color: chartColors.textColor,
-        fontSize: "14px",
-        fontFamily: "Arial",
-      },
-    },
-  }
-}
+// water level, in feet, that can lead to flooding
+const FLOOD_THRESHOLD = 5
+const FLOOD_THRESHOLD_LABEL = "Approximate water level that can lead to flooding on nearby Ocean Drive."
 
 
 const buildChart = (title) => ({
   /*
-    builds a chart with the common options and returns it
+    builds the magnolia chart options with the specified title
 
     Args:
       title (str) - The title of the chart
+
+    Returns:
+      (object) - The Highcharts options for the chart, with no series
   */
-  chart: chartProps,
-  title: titleProps(title),
-  exporting: exportingProps,
-  legend: legendProps,
+  chart: DEFAULT_CHART_PROPS,
+  title: DEFAULT_TITLE_PROPS(title),
+  exporting: DEFAULT_EXPORT_PROPS(BASE_FILENAME),
+  legend: DEFAULT_LEGEND_PROPS,
   xAxis: {
-    ...xAxisProps,
-    plotLines: [nowLineProps()], // vertical now line
+    ...DEFAULT_X_AXIS_PROPS,
+    plotLines: [DEFAULT_NOW_LINE_PROPS()], // vertical now line
   },
   yAxis: {
-    ...yAxisProps,
-    plotLines: [thresholdProps], // horizontal threshold line
+    ...DEFAULT_Y_AXIS_PROPS("Height in feet (D2W)"),
+    reversed: true,  // a lower D2W value means a higher water level
+    softMin: 3,
+    softMax: 9,
+    plotLines: [DEFAULT_THRESHOLD_PROPS(FLOOD_THRESHOLD, FLOOD_THRESHOLD_LABEL)], // horizontal threshold line
   },
-  plotOptions: plotProps,
+  plotOptions: DEFAULT_PLOT_PROPS,
   series: [],
-  tooltip: tooltipProps,
+  tooltip: DEFAULT_TOOLTIP_PROPS,
 })
 
 
