@@ -15,7 +15,7 @@
   Created by: CJ Quintero
   Created on: 12/15/2026
 */
-import { TEXT_COLOR } from "@/config/constants"
+import { FONT_SIZE, TEXT_COLOR } from "@/config/constants"
 import { tooltipHeader } from "@/config/globalChartDefaults"
 
 export function DEFAULT_Y_AXIS_PROPS(title) {
@@ -35,7 +35,7 @@ export function DEFAULT_Y_AXIS_PROPS(title) {
   return {
     labels: {
       style: {
-        fontSize: "16px",
+        fontSize: FONT_SIZE.yAxisLabel,
         color: TEXT_COLOR,
         fontFamily: "Arial"
       },
@@ -44,7 +44,7 @@ export function DEFAULT_Y_AXIS_PROPS(title) {
       text: title,
       style: {
         color: TEXT_COLOR,
-        fontSize: "20px"
+        fontSize: FONT_SIZE.yAxisTitle
       },
     },
     startOnTick: true,
@@ -79,7 +79,7 @@ export function DEFAULT_THRESHOLD_PROPS(value, title) {
       y: -6,  // sit just above the line instead of on it
       style: {
         color: TEXT_COLOR,
-        fontSize: "14px",
+        fontSize: FONT_SIZE.thresholdLabel,
         fontFamily: "Arial",
       },
     },
@@ -93,7 +93,7 @@ export const DEFAULT_TOOLTIP_PROPS = {
   shared: false,
   crosshairs: true,
   style: {
-    fontSize: "14px",
+    fontSize: FONT_SIZE.tooltip,
     padding: "8px",
     color: TEXT_COLOR,
     fontFamily: "Arial",

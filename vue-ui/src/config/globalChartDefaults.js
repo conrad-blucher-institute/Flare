@@ -20,7 +20,7 @@
   Created by: CJ Quintero
   Created on: 12/15/2026
 */
-import { TEXT_COLOR } from "@/config/constants"
+import { FONT_SIZE, TEXT_COLOR } from "@/config/constants"
 
 export function DEFAULT_NOW_LINE_PROPS() {
   /*
@@ -44,7 +44,7 @@ export function DEFAULT_NOW_LINE_PROPS() {
       y: 20,
       style: {
         color: TEXT_COLOR,
-        fontSize: "14px",
+        fontSize: FONT_SIZE.nowLineLabel,
         fontFamily: "Arial",
       },
     },
@@ -96,7 +96,7 @@ export function DEFAULT_TITLE_PROPS(title) {
   return {
     text: title,
     style: {
-      fontSize: "28px",
+      fontSize: FONT_SIZE.title,
       fontWeight: "bold",
       color: TEXT_COLOR,
     },
@@ -153,7 +153,7 @@ export const DEFAULT_LEGEND_PROPS = {
   itemStyle: {
     color: TEXT_COLOR,
     fontWeight: "normal",
-    fontSize: "14px"
+    fontSize: FONT_SIZE.legend
   },
 }
 
@@ -174,7 +174,7 @@ export const DEFAULT_X_AXIS_PROPS = {
     },
     useHTML: true,
     style: {
-      fontSize: "16px",
+      fontSize: FONT_SIZE.xAxisLabel,
       fontFamily: "Arial",
       color: TEXT_COLOR,
       whiteSpace: "nowrap"
@@ -183,7 +183,7 @@ export const DEFAULT_X_AXIS_PROPS = {
   title: {
     text: "Time",
     style: {
-      fontSize: "20px",
+      fontSize: FONT_SIZE.xAxisTitle,
       fontFamily: "Arial",
       color: TEXT_COLOR,
     },
