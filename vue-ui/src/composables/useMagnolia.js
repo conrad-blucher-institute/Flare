@@ -3,17 +3,20 @@
 
   Composable file for MagnoliaView.vue. This file contains
   all the js code for MagnoliaView.vue. All HTML code
-  should go in the vue file and hard coded static
-  text/values should go in /content/MagnoliaContent.js
+  should go in the vue file and static
+  text should go in /content/MagnoliaContent.js
 
   Created by: CJ Quintero
   Created on: 11/23/2026
 */
+
 import "highcharts/modules/exporting"
 import "highcharts/modules/export-data"
 import "highcharts/modules/offline-exporting"
 import { ref, onMounted } from "vue"
 import { metersToFeet } from "@/utils/seriesUnitConverter"
+import { fetchCSVData, parseCSVData } from "@/api/parseChartData"
+import { breakLargeGaps } from "@/utils/seriesTimeUtils"
 import {
   DEFAULT_CHART_PROPS,
   DEFAULT_EXPORT_PROPS,
@@ -46,16 +49,22 @@ const chartColors = {
 const FLOOD_THRESHOLD = 5
 const FLOOD_THRESHOLD_LABEL = "Approximate water level that can lead to flooding on nearby Ocean Drive."
 
+// the exact CSV column name for each series, and whether it is a prediction or a measurement
+const seriesKeys = {
+  hohonu: { colName: "hohonu_water_level_measurements", isPrediction: false },
+  magnoliaTransform: { colName: "magnolia_transform_water_level_predictions", isPrediction: true },
+}
+
 
 const buildChart = (title) => ({
   /*
     builds the magnolia chart options with the specified title
 
     Args:
-      title (str) - The title of the chart
+      title (str): The title of the chart
 
     Returns:
-      (object) - The Highcharts options for the chart, with no series
+      (object): The Highcharts options for the chart, with no series
   */
   chart: DEFAULT_CHART_PROPS,
   title: DEFAULT_TITLE_PROPS(title),
@@ -78,121 +87,15 @@ const buildChart = (title) => ({
 })
 
 
-const fetchData = async () => {
-  /*
-    fetches the CSV data from the specified URL and returns it as text
-
-    Returns:
-      (str) - The CSV data as text or null if there was an error
-  */
-
-  try {
-    const resp = await fetch(csvURL)
-    if (!resp.ok) {
-      throw new Error("Failed to fetch CSV data")
-    }
-
-    const csvText = await resp.text()
-    return csvText
-  } catch (error) {
-    console.error("Error fetching CSV data:", error)
-    return null
-  }
-}
-
-
-const parseData = (csvText) => {
-  /*
-    parses the CSV data and returns it as an array of objects
-
-    Args:
-      csvText (str) - The CSV data as text
-
-    Returns:
-      (object) - An object with the parsed data for each series (hohonu, magnoliaTransform)
-  */
-
-  const lines = csvText.trim().split(/\r?\n/);
-  const header = lines[0].split(",");
-  const col = (name) => header.indexOf(name);
-
-  const data = {
-    hohonu: [],
-    magnoliaTransform: [],
-  }
-
-  // map the exact column name to the data key
-  const keys = {
-    hohonu: "hohonu_water_level_measurements",
-    magnoliaTransform: "magnolia_transform_water_level_predictions",
-  }
-
-  lines.slice(1).forEach((line) => {
-    const values = line.split(",")
-
-    // timestamp is the first column (the df index), stored in UTC
-    const [year, month, day, hour, minute, second] = values[0].split(/[- :]/).map(Number)
-    const time = Date.UTC(year, month - 1, day, hour, minute, second || 0)
-    if (isNaN(time)) {
-      // skip this row if the timestamp is invalid
-      return
-    }
-
-    // extract the columns and push the data to the corresponding arrays
-    for (const [key, name] of Object.entries(keys)) {
-      const raw = values[col(name)]
-      if (raw && !isNaN(+raw)) {
-        data[key].push([time, +raw])
-      }
-    }
-  })
-
-  return data
-}
-
-
-const breakLargeGaps = (points, maxGap) => {
-  /*
-    inserts a null point between points that are too far apart,
-    so the chart line breaks instead of stretching over missing data
-
-    NOTE: Blank CSV cells can't be used to find gaps, since the measurements and
-    predictions have different intervals and leave blanks in each other's rows
-    when the data is combined. Instead, we check the time between points
-    and insert a null point if the gap is too large.
-
-    Args:
-      points (array) - The [time, value] points of a series, sorted by time
-      maxGap (int) - The longest time between 2 points to draw a line across, in ms
-
-    Returns:
-      (array) - The points with a null point added in each large gap
-  */
-
-  // flatMap lets each point return 1 or 2 points, then flattens them all into one array
-  return points.flatMap((point, i) => {
-    // the first point has no previous point, so prev is undefined and there is no gap to check
-    const prev = points[i - 1]
-
-    // compare the time between the current point and the previous point to see if it's too large
-    const isLargeGap = prev && point[0] - prev[0] > maxGap
-
-    // Highcharts breaks the line at null values, so for a large gap, add a null
-    // point 1 ms after the previous point. Otherwise, keep the point as is
-    return isLargeGap ? [[prev[0] + 1, null], point] : [point]
-  })
-}
-
-
 const chartSeries = (data) => ([
   /*
     creates the series for the chart with the specified data
 
     Args:
-      data (object) - An object with the parsed data for each series (hohonu, magnoliaTransform)
+      data (object): An object with the parsed data for each series (hohonu, magnoliaTransform)
 
     Returns:
-      (array) - An array of series objects for the chart
+      (array): An array of series objects for the chart
   */
   {
     name: "Hohonu Water Level Measurements",
@@ -221,35 +124,27 @@ export function useMagnolia() {
     for the magnolia page
 
     Returns:
-      chartOptions - the magnolia chart options
-      missingDataWarningBanner - the missing data banner that checks for missing
+      chartOptions: the magnolia chart options
+      missingDataWarningBanner: the missing data banner that checks for missing
         data from chartOptions
   */
-  // initialize the chart options with empty series
+
+  const missingDataWarningBanner = ref(null)
   const chartOptions = ref({
+    // init charts with empty series, then update them after fetching the data
     ...buildChart('Magnolia Water Level Predictions'),
     series: chartSeries({ hohonu: [], magnoliaTransform: [] }),
   })
-  const missingDataWarningBanner = ref(null)
 
   const loadCharts = async() => {
-    // fetch, parse, and convert the data for the charts
-    const csvText = await fetchData()
-    if (!csvText) {
-      console.error("No CSV data to load into charts")
-      return
-    }
 
-    const data = parseData(csvText)
+    const csvText = await fetchCSVData(csvURL)
+    if (!csvText) { return }
+
+    const data = parseCSVData(csvText, seriesKeys)
 
     // Hohonu is already in feet, so only the predictions need to be converted
     data.magnoliaTransform = metersToFeet(data.magnoliaTransform)
-
-    // filter measurements to only be in the past
-    // and predictions to only be in the future
-    const now = Date.now()
-    data.hohonu = data.hohonu.filter(([time]) => time <= now)
-    data.magnoliaTransform = data.magnoliaTransform.filter(([time]) => time >= now)
 
     // break the lines where data is missing
     data.hohonu = breakLargeGaps(data.hohonu, MAX_GAP)
@@ -257,7 +152,7 @@ export function useMagnolia() {
 
     // update the chart options with the new data
     chartOptions.value = {
-      ...buildChart('Magnolia Water Level Predictions'),
+      ...chartOptions.value,
       series: chartSeries(data),
     }
   }
