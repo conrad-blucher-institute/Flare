@@ -23,3 +23,6 @@ conf.d/
 
 # Ignore data directory
 data/csv/*
+
+# Ignore local, personal documentation
+local_docs/

@@ -1,10 +1,6 @@
 # Build node 22 image under the build name
 FROM node:22.10.0-slim AS build
 
-# Get the model run time from the build args
-ARG VITE_MODEL_RUN_TIME
-ENV VITE_MODEL_RUN_TIME=$VITE_MODEL_RUN_TIME
-
 # Set the working directory 
 WORKDIR /app
 
@@ -15,7 +11,14 @@ COPY ./vue-ui/package.json ./vue-ui/package-lock.json ./
 # Install dependencies (cached unless package.json/package-lock.json change)
 # RUN npm install <- will silently install dependencies that don't match package-lock.json
 # RUN npm ci <- installs dependencies exactly as specified in package-lock.json
-RUN npm ci 
+# The cache mount keeps npm's download cache between builds so lockfile changes don't re-download everything
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci
+
+# Get the model run time from the build args
+# Declared AFTER npm ci on purpose: a changed value would otherwise invalidate the dependency install cache
+ARG VITE_MODEL_RUN_TIME
+ENV VITE_MODEL_RUN_TIME=$VITE_MODEL_RUN_TIME
 
 # Copy the rest of the files
 COPY ./vue-ui ./
